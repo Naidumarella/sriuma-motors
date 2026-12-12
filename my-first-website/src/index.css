@@ -16,7 +16,7 @@
   --muted: #a4a4a4;
   --text: #f4f4f4;
   --display: 'Oswald', 'Arial Narrow', Impact, sans-serif;
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
   scroll-padding-top: 90px;
 }
 

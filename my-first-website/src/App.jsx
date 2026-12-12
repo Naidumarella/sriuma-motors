@@ -63,8 +63,6 @@ function whatsappHref() {
   return number ? `https://wa.me/${number}?text=${encodeURIComponent(message)}` : undefined
 }
 function mapsHref() { return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(shopCoordinates)}` }
-function directionsHref() { return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(shopCoordinates)}` }
-function mapEmbedHref() { return `https://maps.google.com/maps?q=${shopCoordinates}&z=17&output=embed` }
 function ActionLink({ href, children, className = '', ...props }) {
   if (!href) return <span className={`${className} action-disabled`} aria-disabled="true" {...props}>{children}</span>
   const external = href.startsWith('http')
@@ -122,15 +120,6 @@ function App() {
           <article className="contact-card"><span className="contact-icon"><Icon name="settings" /></span><div><span>OWNER</span><strong>{shopDetails.ownerName || 'Owner name to be added'}</strong></div></article>
         </div>
         <div className="contact-visual"><div className="contact-visual-top"><span>HERE FOR YOUR MOTOR CARE</span><span>{brandInitials} / 01</span></div><img className="contact-photo" src={waterPump} alt="Portable water pump in a red protective frame" loading="lazy" decoding="async" /><div className="contact-visual-bottom"><p>Motor repairs, rewinding<br />&amp; pump servicing.</p><ActionLink href={whatsappHref()} className="button button-red"><Icon name="whatsapp" /> Message us</ActionLink></div></div></div>
-        <div className="contact-map">
-          <div className="contact-map-heading">
-            <div><span className="eyebrow">Find the workshop</span><h3>Visit {shopDetails.shopName}</h3><p>View the shop location or get directions.</p></div>
-            <ActionLink href={directionsHref()} className="button button-red"><Icon name="pin" /> Get Directions</ActionLink>
-          </div>
-          <div className="contact-map-frame">
-            <iframe title={`Google Maps location of ${shopDetails.shopName}`} src={mapEmbedHref()} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
-          </div>
-        </div>
       </section>
     </main>
 
