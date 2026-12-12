@@ -1,7 +1,11 @@
 import { useEffect, useState } from 'react'
 import { shopDetails } from './data/shopDetails.js'
-import Illustration from './components/Illustration.jsx'
 import Navbar from './components/Navbar.jsx'
+import motorTechnician from './assets/motor-technician.jpg'
+import motorWorkshop from './assets/motor-workshop.jpg'
+import motorWindings from './assets/motor-windings.jpg'
+import motorCoilDetail from './assets/motor-coil-detail.jpg'
+import waterPump from './assets/water-pump.jpg'
 import './App.css'
 
 const navigation = [
@@ -9,15 +13,17 @@ const navigation = [
   { label: 'Services', href: '#services' }, { label: 'Gallery', href: '#gallery' }, { label: 'Contact', href: '#contact' },
 ]
 const services = [
-  { title: 'Motor rewinding', description: 'Motor rewinding and related repair services.', art: 'rewinding' },
-  { title: 'Water pump repairs', description: 'Inspection, troubleshooting and repair of water pumps.', art: 'pump' },
-  { title: 'Electrical motor servicing', description: 'Motor inspection, maintenance and servicing.', art: 'servicing' },
-  { title: 'Motor repair', description: 'General motor repair and troubleshooting.', art: 'repair' },
+  { title: 'Motor rewinding', description: 'Motor rewinding and related repair services.', image: motorWindings, alt: 'Copper windings inside an electric motor' },
+  { title: 'Water pump repairs', description: 'Inspection, troubleshooting and repair of water pumps.', image: waterPump, alt: 'Portable water pump in a red protective frame' },
+  { title: 'Electrical motor servicing', description: 'Motor inspection, maintenance and servicing.', image: motorTechnician, alt: 'Technician working on an electric motor with hand tools' },
+  { title: 'Motor repair', description: 'General motor repair and troubleshooting.', image: motorCoilDetail, alt: 'Close view of copper coils in an electric motor' },
 ]
 const galleryItems = [
-  { title: 'Motor rewinding', art: 'rewinding' }, { title: 'Water pump repair', art: 'pump' },
-  { title: 'Electrical motor servicing', art: 'servicing' }, { title: 'Motor inspection', art: 'inspection' },
-  { title: 'Technician at work', art: 'repair' },
+  { title: 'Motor rewinding', image: motorWindings, alt: 'Copper windings inside an electric motor' },
+  { title: 'Water pump repair', image: waterPump, alt: 'Portable water pump in a red protective frame' },
+  { title: 'Electrical motor servicing', image: motorTechnician, alt: 'Technician servicing an electric motor' },
+  { title: 'Motor inspection', image: motorCoilDetail, alt: 'Electric motor coil inspected during repair' },
+  { title: 'Workshop equipment', image: motorWorkshop, alt: 'Technician inspecting industrial motor and pump equipment' },
 ]
 const reasons = [
   ['check', 'Quality-focused repair work', 'Careful attention to repair work and workmanship.'],
@@ -81,30 +87,31 @@ function App() {
     <main>
       <section className="hero" id="home"><div className="hero-grid">
         <div className="hero-copy"><span className="hero-kicker"><span /> MOTOR REPAIR · REWINDING · SERVICING</span>
-          <h1>Reliable motor repair <em>&amp; rewinding</em> services</h1>
+          <div className="hero-brand">{shopDetails.shopName}</div>
+          <h1>Motor rewinding, water pump repair <em>&amp; servicing</em></h1>
           <p>Your trusted destination for motor rewinding, water pump repairs and electrical motor servicing.</p>
-          <div className="hero-actions"><ActionLink href={phoneHref()} className="button button-red"><Icon name="phone" /> Call now</ActionLink><a className="button button-outline" href="#services">Explore services <Icon name="arrow" /></a><ActionLink href={whatsappHref()} className="button button-whatsapp"><Icon name="whatsapp" /> WhatsApp us</ActionLink></div>
+          <div className="hero-actions"><a className="button button-red" href="#contact">Contact us <Icon name="arrow" /></a><a className="button button-outline" href="#services">View services <Icon name="arrow" /></a></div>
           <div className="hero-note"><span className="note-line" /> Practical care for the motors that keep you moving.</div>
         </div>
-        <div className="hero-art-wrap"><div className="hero-art-label"><span className="label-mark">{brandInitials}</span><span>REPAIR<br />WITH CARE</span></div><Illustration type="repair" className="hero-art" label="Cartoon technician repairing an electric motor" /><div className="hero-art-caption"><span>01</span><span>MOTOR REPAIR<br />&amp; SERVICING</span></div><div className="art-cross cross-one" /><div className="art-cross cross-two" /></div>
+        <div className="hero-art-wrap"><div className="hero-art-label"><span className="label-mark">{brandInitials}</span><span>REPAIR<br />WITH CARE</span></div><img className="hero-photo" src={motorTechnician} alt="Technician working on an electric motor with hand tools" fetchPriority="high" /><div className="hero-art-caption"><span>01</span><span>MOTOR REPAIR<br />&amp; SERVICING</span></div><div className="art-cross cross-one" /><div className="art-cross cross-two" /></div>
       </div><div className="hero-bottom"><span>LOCAL SERVICE. SOLID WORK.</span><span>SCROLL TO EXPLORE <span className="scroll-mark">↓</span></span></div></section>
 
-      <section className="about section-pad" id="about"><div className="about-art"><div className="about-art-backdrop" /><Illustration type="inspection" label="Vector illustration of a motor repair technician inspecting equipment" /><span className="art-stamp">{shopDetails.shopName}</span></div>
+      <section className="about section-pad" id="about"><div className="about-art"><div className="about-art-backdrop" /><img className="about-photo" src={motorWorkshop} alt="Technician inspecting industrial motor and pump equipment" loading="lazy" decoding="async" /><span className="art-stamp">{shopDetails.shopName}</span></div>
         <div className="about-copy"><SectionHeading eyebrow="Who we are" title={`About ${shopDetails.shopName}`} /><p className="about-lead">{shopDetails.shopName} provides motor repair, rewinding and water pump repair services. We focus on quality workmanship, reliable service and customer satisfaction.</p><p>From troubleshooting to servicing, we offer practical support for your motor repair needs with a professional, customer-friendly approach.</p>
           <div className="about-details"><div><span>BUSINESS</span><strong>{shopDetails.shopName}</strong></div><div><span>OWNER</span><strong>{shopDetails.ownerName || 'Owner details to be added'}</strong></div></div><a className="text-link" href="#contact">Talk to our team <Icon name="arrow" /></a>
         </div>
       </section>
 
       <section className="services-section section-pad" id="services"><div className="section-topline"><SectionHeading eyebrow="What we do" title="Our services" description="Motor care, repair and maintenance to help keep your equipment working." /><span className="section-index">01 — 04</span></div>
-        <div className="service-grid">{services.map((service, index) => <article className="service-card" key={service.title}><div className="service-card-top"><span>0{index + 1}</span><span className="service-arrow"><Icon name="arrow" size={18} /></span></div><Illustration type={service.art} label={`Cartoon illustration: ${service.title.toLowerCase()}`} /><div className="service-card-copy"><h3>{service.title}</h3><p>{service.description}</p><ActionLink className="service-link" href={whatsappHref()}>Contact for service <Icon name="arrow" size={17} /></ActionLink></div></article>)}</div>
+        <div className="service-grid">{services.map((service, index) => <article className="service-card" key={service.title}><div className="service-card-top"><span>0{index + 1}</span><span className="service-arrow"><Icon name="arrow" size={18} /></span></div><img className="service-photo" src={service.image} alt={service.alt} loading="lazy" decoding="async" /><div className="service-card-copy"><h3>{service.title}</h3><p>{service.description}</p><ActionLink className="service-link" href={whatsappHref()}>Contact for service <Icon name="arrow" size={17} /></ActionLink></div></article>)}</div>
       </section>
 
       <section className="why-section section-pad"><div className="why-intro"><SectionHeading eyebrow="The SRIUMA approach" title={`Why choose ${shopDetails.shopName}?`} light /><p>Thoughtful repair support, useful services and a focus on doing the work well.</p><a className="button button-light" href="#contact">Get in touch <Icon name="arrow" /></a></div>
         <div className="why-list">{reasons.map(([icon, title, text], index) => <article className="why-item" key={title}><span className="why-icon"><Icon name={icon} /></span><span className="why-number">0{index + 1}</span><div><h3>{title}</h3><p>{text}</p></div></article>)}</div>
       </section>
 
-      <section className="gallery-section section-pad" id="gallery"><div className="section-topline"><SectionHeading eyebrow="At the workshop" title="Our repair services" description="A closer look at the kind of repair and servicing work we do." /><span className="section-index">ILLUSTRATED WORK</span></div>
-        <div className="gallery-grid">{galleryItems.map((item, index) => <figure className={`gallery-item gallery-item-${index + 1}`} key={item.title}><div className="gallery-art"><Illustration type={item.art} label={`Vector illustration of ${item.title.toLowerCase()}`} /></div><figcaption><span>0{index + 1}</span><strong>{item.title}</strong><span className="gallery-plus">+</span></figcaption></figure>)}</div>
+      <section className="gallery-section section-pad" id="gallery"><div className="section-topline"><SectionHeading eyebrow="At the workshop" title="Our repair services" description="Explore the equipment and services associated with motor repair and servicing." /><span className="section-index">WORKSHOP PHOTOGRAPHY</span></div>
+        <div className="gallery-grid">{galleryItems.map((item, index) => <figure className={`gallery-item gallery-item-${index + 1}`} key={item.title}><div className="gallery-art"><img src={item.image} alt={item.alt} loading="lazy" decoding="async" /></div><figcaption><span>0{index + 1}</span><strong>{item.title}</strong><span className="gallery-plus">+</span></figcaption></figure>)}</div>
       </section>
 
       <section className="contact-section section-pad" id="contact"><div className="contact-heading"><SectionHeading eyebrow="We're here to help" title={`Contact ${shopDetails.shopName}`} description="Have a motor or pump that needs attention? Reach out to discuss your service needs." /><ActionLink href={phoneHref()} className="button button-red"><Icon name="phone" /> Call now</ActionLink></div>
@@ -114,7 +121,7 @@ function App() {
           <article className="contact-card"><span className="contact-icon"><Icon name="clock" /></span><div><span>WORKING HOURS</span><strong>{shopDetails.workingHours || 'Hours to be added'}</strong></div></article>
           <article className="contact-card"><span className="contact-icon"><Icon name="settings" /></span><div><span>OWNER</span><strong>{shopDetails.ownerName || 'Owner name to be added'}</strong></div></article>
         </div>
-        <div className="contact-visual"><div className="contact-visual-top"><span>HERE FOR YOUR MOTOR CARE</span><span>{brandInitials} / 01</span></div><Illustration type="pump" label="Cartoon illustration of a technician repairing a water pump" /><div className="contact-visual-bottom"><p>Motor repairs, rewinding<br />&amp; pump servicing.</p><ActionLink href={whatsappHref()} className="button button-red"><Icon name="whatsapp" /> Message us</ActionLink></div></div></div>
+        <div className="contact-visual"><div className="contact-visual-top"><span>HERE FOR YOUR MOTOR CARE</span><span>{brandInitials} / 01</span></div><img className="contact-photo" src={waterPump} alt="Portable water pump in a red protective frame" loading="lazy" decoding="async" /><div className="contact-visual-bottom"><p>Motor repairs, rewinding<br />&amp; pump servicing.</p><ActionLink href={whatsappHref()} className="button button-red"><Icon name="whatsapp" /> Message us</ActionLink></div></div></div>
         <div className="contact-map">
           <div className="contact-map-heading">
             <div><span className="eyebrow">Find the workshop</span><h3>Visit {shopDetails.shopName}</h3><p>View the shop location or get directions.</p></div>
